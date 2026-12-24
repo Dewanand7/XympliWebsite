@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040b14" />
+  <title>Xympli — AI • Integration • QA | Managed EDI Services</title>
+  <meta name="description" content="Start EDI services with Xympli. AI-assisted mapping, ANSI X12 & UN/EDIFACT integration, trading partner onboarding, AS2/SFTP/API setup, and automated QA." />
+  <link rel="icon" type="image/png" href="assets/xympli-logo-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Xympli Home">
+        <img src="assets/xympli-logo-transparent.png" alt="Xympli — AI • Integration • QA" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#standards">Standards & Docs</a>
+        <a href="#process">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#knowledge">Knowledge</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="openRequestsBtn" aria-label="View submitted EDI service requests">
+          <span>My Requests</span>
+          <span class="req-badge" id="requestCountBadge" hidden>0</span>
+        </button>
+        <a href="#start-service" class="btn btn-primary btn-sm">Start EDI Service</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#services">Services</a>
+      <a href="#standards">Standards & Docs</a>
+      <a href="#process">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#knowledge">Knowledge</a>
+      <a href="#faq">FAQ</a>
+      <button type="button" class="mobile-nav-btn" id="mobileOpenRequestsBtn">My Requests (<span id="mobileRequestCount">0</span>)</button>
+      <a href="#start-service" class="btn btn-primary">Start EDI Service</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Xympli · AI • Integration • QA — Accepting New EDI Projects</span>
+          </div>
+          <h1>Connect Every Trading Partner. Automate Every EDI Flow.</h1>
+          <p class="hero-subtitle">
+            Get all your EDI work handled in one place — from fast ANSI X12 &amp; EDIFACT mapping and AS2/SFTP setup to full ERP integration and 24/7 managed monitoring. Start a request in minutes.
+          </p>
+          <div class="hero-ctas">
+            <a href="#start-service" class="btn btn-primary btn-lg">
+              <span>Start EDI Service</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#services" class="btn btn-outline btn-lg">Explore Available Services</a>
+          </div>
+          <div class="hero-reassurance">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              No long-term lock-in
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Same-day engineer reply
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              X12 · EDIFACT · API · CSV
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Live EDI Transaction Preview -->
+        <div class="hero-demo" aria-label="Interactive EDI transaction preview">
+          <div class="demo-header">
+            <div class="demo-title-wrap">
+              <span class="demo-indicator"></span>
+              <span class="demo-label">Live Translation Preview</span>
+            </div>
+            <span class="demo-badge" id="demoStandardBadge">ANSI X12 004010</span>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="Select EDI document sample">
+            <button type="button" class="demo-tab active" data-doc="850" role="tab" aria-selected="true">850 PO</button>
+            <button type="button" class="demo-tab" data-doc="856" role="tab" aria-selected="false">856 ASN</button>
+            <button type="button" class="demo-tab" data-doc="810" role="tab" aria-selected="false">810 Invoice</button>
+            <button type="button" class="demo-tab" data-doc="997" role="tab" aria-selected="false">997 Ack</button>
+          </div>
+
+          <div class="demo-meta-bar">
+            <div><span class="meta-k">Document:</span> <strong id="demoDocName">Purchase Order</strong></div>
+            <div><span class="meta-k">Protocol:</span> <strong id="demoProtocol">AS2</strong></div>
+            <div><span class="meta-k">Latency:</span> <strong class="text-emerald" id="demoLatency">140 ms</strong></div>
+          </div>
+
+          <div class="demo-pane-switch">
+            <button type="button" class="pane-toggle active" data-view="split">Side-by-Side</button>
+            <button type="button" class="pane-toggle" data-view="edi">Raw X12</button>
+            <button type="button" class="pane-toggle" data-view="json">ERP JSON</button>
+          </div>
+
+          <div class="demo-code-grid" id="demoCodeGrid" data-view="split">
+            <div class="code-box" id="jsonPane">
+              <div class="code-box-head">
+                <span>Business Data (JSON)</span>
+                <span class="code-pill" id="demoDirection">Inbound</span>
+              </div>
+              <pre><code id="demoJsonCode"></code></pre>
+            </div>
+            <div class="code-box code-box-edi" id="ediPane">
+              <div class="code-box-head">
+                <span>EDI Envelope (X12)</span>
+                <span class="code-pill pill-ok">Validated ✓</span>
+              </div>
+              <pre><code id="demoEdiCode"></code></pre>
+            </div>
+          </div>
+
+          <div class="demo-footer">
+            <span class="demo-foot-text">Want this document automated for your business?</span>
+            <button type="button" class="demo-add-btn" id="demoAddDocBtn">+ Add 850 to My Request</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Metrics Strip -->
+      <div class="container">
+        <div class="metrics-strip" id="metricsStrip"></div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Available EDI Services</p>
+            <h2>Every EDI Task, Ready When You Are</h2>
+            <p class="section-desc">Choose a single task like fixing a failing map or onboard your entire trading partner network under a managed SLA. Click any service to add it directly to your request.</p>
+          </div>
+          <div class="selected-counter-pill" id="selectedServicesSummary" hidden>
+            <span id="selectedServicesCount">0</span> selected
+            <a href="#start-service">Proceed →</a>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="serviceFilters" role="tablist" aria-label="Filter EDI services"></div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Standards & Transaction Library -->
+    <section class="section section-muted" id="standards">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <p class="section-kicker">Standards &amp; Transaction Library</p>
+          <h2>Click Any EDI Document to Scope Your Setup</h2>
+          <p class="section-desc">Browse supported ANSI X12 sets, UN/EDIFACT messages, transport protocols, ERP connectors, and industry workflows.</p>
+        </div>
+
+        <div class="standards-toolbar">
+          <div class="standards-tabs" id="standardsTabs" role="tablist"></div>
+          <label class="search-box" aria-label="Search transaction codes or ERP systems">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="standardsSearch" placeholder="Search 850, ASN, EDIFACT, NetSuite..." />
+          </label>
+        </div>
+
+        <p class="standards-desc" id="standardsDesc"></p>
+        <div class="docs-grid" id="docsGrid"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <p class="section-kicker">How Onboarding Works</p>
+          <h2>From Requirement to Live EDI in 4 Clear Steps</h2>
+          <p class="section-desc">No bloated implementation cycles or confusing handoffs. Work directly with senior EDI engineers from day one.</p>
+        </div>
+        <div class="steps-grid" id="stepsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Start EDI Service Intake Section -->
+    <section class="section section-intake" id="start-service">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker kicker-light">Start EDI Service</p>
+            <h2 class="text-white">Request EDI Work &amp; Get an Instant Scope Estimate</h2>
+            <p class="section-desc text-muted-light">Select what you need below and submit your details. We generate an immediate tracking reference, save your request in this browser, and prepare your scope summary.</p>
+          </div>
+        </div>
+
+        <div class="intake-layout">
+          <!-- Main Intake Form -->
+          <div class="intake-card">
+            <div id="intakeFormWrap">
+              <form id="ediRequestForm" novalidate>
+                <!-- Step 1: Services -->
+                <div class="form-section">
+                  <div class="form-section-title">
+                    <span class="step-num">1</span>
+                    <div>
+                      <h3>Which EDI services do you need?</h3>
+                      <p>Select one or more services.</p>
+                    </div>
+                  </div>
+                  <div class="chip-grid" id="formServiceChips"></div>
+                  <p class="field-error" id="errServices" hidden>Please select at least one EDI service.</p>
+                </div>
+
+                <!-- Step 2: Technical Scope -->
+                <div class="form-section">
+                  <div class="form-section-title">
+                    <span class="step-num">2</span>
+                    <div>
+                      <h3>Standards, Documents &amp; Systems</h3>
+                      <p>Helps our engineers scope your mapping and transport fast.</p>
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="selectedPlanInput">Engagement Plan</label>
+                      <select id="selectedPlanInput" name="plan">
+                        <option value="project">Starter / Project (Pay per task)</option>
+                        <option value="growth" selected>Growth Managed EDI (Monthly)</option>
+                        <option value="enterprise">Enterprise Dedicated (Custom SLA)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="erpInput">ERP / WMS / Platform</label>
+                      <input type="text" id="erpInput" name="erp" placeholder="e.g. NetSuite, SAP, Shopify, CSV" />
+                    </div>
+                  </div>
+
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="standardInput">Primary Standard</label>
+                      <select id="standardInput" name="standard">
+                        <option value="ANSI X12">ANSI X12</option>
+                        <option value="UN/EDIFACT">UN/EDIFACT</option>
+                        <option value="Mixed (X12 + EDIFACT)">Mixed (X12 + EDIFACT)</option>
+                        <option value="XML / JSON / API">XML / JSON / API</option>
+                        <option value="Not sure yet">Not sure yet — advise me</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="protocolInput">Preferred Transport</label>
+                      <select id="protocolInput" name="protocol">
+                        <option value="Not sure yet">Recommend the best option</option>
+                        <option value="AS2">AS2 (Direct Encrypted)</option>
+                        <option value="SFTP / FTPS">SFTP / FTPS</option>
+                        <option value="REST API / Webhooks">REST API / Webhooks</option>
+                        <option value="VAN">VAN Mailbox</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="docsInput">EDI Transaction Sets / Codes <span class="label-hint">(click items above or type freely)</span></label>
+                    <input type="text" id="docsInput" name="docs" placeholder="e.g. 850, 856, 810, 997, 940, 945" />
+                  </div>
+
+                  <div class="field-row field-row-3">
+                    <div class="field">
+                      <label for="partnersInput">Trading Partners</label>
+                      <select id="partnersInput" name="partners">
+                        <option value="1">1 partner</option>
+                        <option value="2-5" selected>2–5 partners</option>
+                        <option value="6-15">6–15 partners</option>
+                        <option value="16+">16+ partners</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="volumeInput">Monthly Doc Volume</label>
+                      <select id="volumeInput" name="volume">
+                        <option value="Under 500">Under 500 docs/mo</option>
+                        <option value="500-5,000" selected>500–5,000 docs/mo</option>
+                        <option value="5,000-25,000">5,000–25,000 docs/mo</option>
+                        <option value="25,000+">25,000+ docs/mo</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="urgencyInput">Target Timeline</label>
+                      <select id="urgencyInput" name="urgency">
+                        <option value="Standard (1-2 weeks)" selected>Standard (1–2 weeks)</option>
+                        <option value="Urgent (24-72 hrs)">Urgent (24–72 hrs)</option>
+                        <option value="Planning / Next Quarter">Planning / Exploring</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3: Contact Details -->
+                <div class="form-section">
+                  <div class="form-section-title">
+                    <span class="step-num">3</span>
+                    <div>
+                      <h3>Your Business Details</h3>
+                      <p>So we can send your quote, partner checklist, and kickoff link.</p>
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="fullNameInput">Full Name <span class="req">*</span></label>
+                      <input type="text" id="fullNameInput" name="fullName" placeholder="e.g. Priya Sharma" required />
+                      <p class="field-error" id="errName" hidden>Enter your name.</p>
+                    </div>
+                    <div class="field">
+                      <label for="companyInput">Company Name <span class="req">*</span></label>
+                      <input type="text" id="companyInput" name="company" placeholder="e.g. Horizon Supply Co." required />
+                      <p class="field-error" id="errCompany" hidden>Enter your company name.</p>
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="emailInput">Work Email <span class="req">*</span></label>
+                      <input type="email" id="emailInput" name="email" placeholder="you@company.com" required />
+                      <p class="field-error" id="errEmail" hidden>Enter a valid email address.</p>
+                    </div>
+                    <div class="field">
+                      <label for="phoneInput">Phone / WhatsApp <span class="label-hint">(optional)</span></label>
+                      <input type="tel" id="phoneInput" name="phone" placeholder="+1 (555) 234-5678" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="notesInput">Project Details or Trading Partner Names</label>
+                    <textarea id="notesInput" name="notes" rows="3" placeholder="Tell us which retailers/partners you need to connect, any go-live deadlines, or issues you're facing..."></textarea>
+                  </div>
+                </div>
+
+                <div class="form-submit-bar">
+                  <p class="form-note">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 7v5c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    Demo intake mode: requests are saved locally in your browser and ready to export or connect to your email/CRM backend.
+                  </p>
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    <span>Submit EDI Service Request</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Success Confirmation State -->
+            <div class="intake-success" id="intakeSuccess" hidden>
+              <div class="success-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="success-kicker">Request Logged Successfully</p>
+              <h3>We're ready to scope your EDI work</h3>
+              <p class="success-desc">Reference ID <strong class="mono" id="successRefId">EDI-2026-0001</strong> has been saved to <strong>My Requests</strong>.</p>
+              <div class="success-summary" id="successSummary"></div>
+              <div class="success-actions">
+                <button type="button" class="btn btn-primary" id="downloadSummaryBtn">Download Scope (.txt)</button>
+                <button type="button" class="btn btn-outline" id="copyRefBtn">Copy Reference ID</button>
+                <button type="button" class="btn btn-outline" id="viewAllRequestsBtn">View My Requests</button>
+                <button type="button" class="btn btn-ghost" id="submitAnotherBtn">Submit Another</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Estimate Side Summary -->
+          <aside class="estimate-panel" aria-label="Live EDI scope estimate">
+            <div class="estimate-head">
+              <span class="estimate-kicker">Live Scope Estimate</span>
+              <span class="estimate-pill" id="estTimeline">1–2 weeks</span>
+            </div>
+            <div class="estimate-price-block">
+              <span class="est-price-label" id="estModeLabel">Estimated Monthly Range</span>
+              <div class="est-price" id="estPrice">$599 – $850<span>/mo</span></div>
+              <p class="est-disclaimer">Indicative range based on your selections. Final quote confirmed by an engineer after reviewing partner specs.</p>
+            </div>
+
+            <div class="estimate-list">
+              <div class="est-row">
+                <span>Selected services</span>
+                <strong id="estServiceCount">0 selected</strong>
+              </div>
+              <div class="est-row">
+                <span>Engagement plan</span>
+                <strong id="estPlanName">Growth Managed</strong>
+              </div>
+              <div class="est-row">
+                <span>Trading partners</span>
+                <strong id="estPartners">2–5 partners</strong>
+              </div>
+              <div class="est-row">
+                <span>Transaction docs</span>
+                <strong id="estDocsCount">3 codes</strong>
+              </div>
+              <div class="est-row">
+                <span>Primary standard</span>
+                <strong id="estStandard">ANSI X12</strong>
+              </div>
+            </div>
+
+            <div class="est-services-preview" id="estServicesTags"></div>
+
+            <div class="est-direct-contact">
+              <p>Prefer to talk directly first?</p>
+              <a href="mailto:sales@xympli.example" id="estEmailLink" class="est-contact-link">sales@xympli.example</a>
+              <span id="estPhoneText" class="est-phone">+1 (800) 555-0194</span>
+              <span class="est-sla">Avg. response under 2 business hours</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <p class="section-kicker">Transparent Pricing</p>
+          <h2>Flexible Plans for One-Off Tasks or Managed EDI</h2>
+          <p class="section-desc">Start with a single trading partner or hand off your entire EDI operation with predictable monthly billing.</p>
+          <div class="billing-toggle" role="group" aria-label="Billing frequency">
+            <button type="button" class="toggle-btn active" data-billing="monthly">Monthly</button>
+            <button type="button" class="toggle-btn" data-billing="annual">Annual <span class="save-tag">Save ~17%</span></button>
+          </div>
+        </div>
+        <div class="pricing-grid" id="pricingGrid"></div>
+      </div>
+    </section>
+
+    <!-- Real-World Outcomes / Use Cases -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <p class="section-kicker">Typical Outcomes</p>
+          <h2>Built for Supply Chains That Cannot Afford Failed Orders</h2>
+          <p class="section-desc">Representative engagement scenarios showing how teams use our EDI services across retail, 3PL, and manufacturing.</p>
+        </div>
+        <div class="usecases-grid" id="usecasesGrid"></div>
+      </div>
+    </section>
+
+    <!-- EDI Knowledge Hub: Blogs, Guides & Stories -->
+    <section class="section" id="knowledge">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">EDI Knowledge Hub</p>
+            <h2>Blogs, Guides &amp; Real-World EDI Stories</h2>
+            <p class="section-desc">Practical walkthroughs, troubleshooting playbooks, and integration stories written for operations, IT, and supply-chain teams.</p>
+          </div>
+          <label class="search-box" aria-label="Search EDI blogs and stories">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="knowledgeSearch" placeholder="Search 856, AS2, migration, 997..." />
+          </label>
+        </div>
+
+        <div class="filter-bar" id="knowledgeFilters" role="tablist" aria-label="Filter EDI knowledge articles"></div>
+        <div class="knowledge-grid" id="knowledgeGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-muted" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head section-head-center">
+          <p class="section-kicker">Frequently Asked Questions</p>
+          <h2>Everything You Need to Know Before Starting</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2>Ready to get your EDI work moving?</h2>
+          <p>Share your partner spec or issue today and receive a clear timeline, architecture plan, and fixed quote.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a href="#start-service" class="btn btn-white btn-lg">Start EDI Service</a>
+          <a href="mailto:sales@xympli.example" id="ctaEmailBtn" class="btn btn-outline-light btn-lg">Email an Engineer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#top" class="brand brand-footer" aria-label="Xympli Home">
+          <img src="assets/xympli-logo-transparent.png" alt="Xympli — AI • Integration • QA" class="footer-logo-img" />
+        </a>
+        <p class="footer-copy" id="footerTagline">AI • Integration • QA — Managed EDI &amp; Partner Onboarding Services</p>
+        <p class="footer-meta" id="footerHours">24/7 Monitoring · Business Hours Onboarding</p>
+      </div>
+
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Trading Partner Onboarding</a></li>
+          <li><a href="#services">EDI Mapping &amp; Translation</a></li>
+          <li><a href="#services">ERP &amp; WMS Integration</a></li>
+          <li><a href="#services">Managed EDI Operations</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Standards</h4>
+        <ul class="footer-links">
+          <li><a href="#standards">ANSI X12 (850, 856, 810, 997)</a></li>
+          <li><a href="#standards">UN/EDIFACT (ORDERS, DESADV)</a></li>
+          <li><a href="#standards">AS2, SFTP, VAN &amp; REST API</a></li>
+          <li><a href="#standards">GS1-128 / SSCC-18 Labels</a></li>
+          <li><a href="#knowledge">EDI Blogs &amp; Stories</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:sales@xympli.example" id="footerEmail">sales@xympli.example</a></li>
+          <li id="footerPhone">+1 (800) 555-0194</li>
+          <li id="footerLocation">Remote Worldwide · US, EU &amp; APAC</li>
+          <li><a href="#start-service">Start a Service Request →</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span id="footerCopyright">© 2026 Xympli. All rights reserved.</span>
+      <span class="footer-note">Edit <code>data.js</code> to update brand name, contact details, services, and pricing.</span>
+    </div>
+  </footer>
+
+  <!-- My Requests Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="requests-drawer" id="requestsDrawer" role="dialog" aria-modal="true" aria-label="My submitted EDI service requests" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>My Service Requests</h3>
+        <p>Saved locally in this browser session</p>
+      </div>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="requestsDrawerBody"></div>
+    <div class="drawer-foot">
+      <a href="#start-service" class="btn btn-primary btn-full" id="drawerNewRequestBtn">+ Start New EDI Request</a>
+    </div>
+  </aside>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleModalBackdrop" hidden></div>
+  <div class="article-modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle" aria-hidden="true">
+    <div class="article-modal-head">
+      <div class="article-modal-meta-top">
+        <span class="kb-badge" id="articleModalType">Guide &amp; Blog</span>
+        <span class="kb-meta-text" id="articleModalReadMeta">6 min read · Dec 2026</span>
+      </div>
+      <button type="button" class="drawer-close" id="closeArticleModalBtn" aria-label="Close article">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="article-modal-body">
+      <h2 id="articleModalTitle"></h2>
+      <p class="article-modal-author" id="articleModalAuthor"></p>
+      <div class="article-modal-tags" id="articleModalTags"></div>
+      <div class="article-modal-content" id="articleModalContent"></div>
+    </div>
+    <div class="article-modal-foot">
+      <span class="article-foot-hint">Need help implementing this for your trading partners?</span>
+      <button type="button" class="btn btn-primary" id="articleStartServiceBtn">Start EDI Service for This →</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
